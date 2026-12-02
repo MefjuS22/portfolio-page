@@ -1,38 +1,38 @@
-import { IconType } from 'react-icons';
+import { IconType } from "react-icons";
 
-import { FaReact, FaVuejs, FaSass } from 'react-icons/fa';
-import { SiTypescript, SiJavascript, SiStyledcomponents } from 'react-icons/si';
+import { FaReact, FaVuejs, FaSass } from "react-icons/fa";
+import { SiTypescript, SiJavascript, SiStyledcomponents } from "react-icons/si";
 const iconStyle = (Icon: IconType) => <Icon size="3rem" color="#0f0f0f" />;
 
 export const featuresData = [
   {
-    name: 'React',
+    name: "React",
     icon: iconStyle(FaReact),
-    imgClass: 'one',
+    imgClass: "one",
   },
   {
-    name: 'Vue.js',
+    name: "Vue.js",
     icon: iconStyle(FaVuejs),
-    imgClass: 'two',
+    imgClass: "two",
   },
   {
-    name: 'JavaScript',
+    name: "JavaScript",
     icon: iconStyle(SiJavascript),
-    imgClass: 'three',
+    imgClass: "three",
   },
   {
-    name: 'TypeScript',
+    name: "TypeScript",
     icon: iconStyle(SiTypescript),
-    imgClass: 'four',
+    imgClass: "four",
   },
   {
-    name: 'Sass',
+    name: "Sass",
     icon: iconStyle(FaSass),
-    imgClass: 'six',
+    imgClass: "six",
   },
   {
-    name: 'Styled Components',
+    name: "Styled Components",
     icon: iconStyle(SiStyledcomponents),
-    imgClass: 'seven',
+    imgClass: "seven",
   },
 ];

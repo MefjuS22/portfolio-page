@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { IconContext } from 'react-icons';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { MdMenu } from 'react-icons/md';
-import { FaTimes } from 'react-icons/fa';
+import React, { useState, useEffect } from "react";
+import { IconContext } from "react-icons";
+import { useLocation, useNavigate } from "react-router-dom";
+import { MdMenu } from "react-icons/md";
+import { FaTimes } from "react-icons/fa";
 import {
   NavbarContainer,
   Nav,
@@ -10,8 +10,8 @@ import {
   NavMenu,
   NavLinks,
   NavItem,
-} from './NavbarStyles';
-import { data } from '../../data/NavbarData';
+} from "./NavbarStyles";
+import { data } from "../../data/NavbarData";
 
 function Navbar() {
   const [show, setShow] = useState(false);
@@ -32,12 +32,12 @@ function Navbar() {
     const element = document.getElementById(id);
 
     element?.scrollIntoView({
-      behavior: 'smooth',
+      behavior: "smooth",
     });
   };
 
   const closeMobileMenu = (to: string, id?: string) => {
-    if (id && location.pathname === '/') {
+    if (id && location.pathname === "/") {
       scrollTo(id);
     }
     navigate(to);
@@ -46,7 +46,7 @@ function Navbar() {
 
   useEffect(() => {
     windowScrolled();
-    window.addEventListener('scroll', windowScrolled);
+    window.addEventListener("scroll", windowScrolled);
   }, []);
 
   const navLinks = data.map((el, index) => (
@@ -60,20 +60,16 @@ function Navbar() {
         {el.text}
       </NavLinks>
     </NavItem>
-  ))
+  ));
 
-  const menuButton = show ? <FaTimes /> : <MdMenu />
+  const menuButton = show ? <FaTimes /> : <MdMenu />;
 
   return (
-    <IconContext.Provider value={{ color: '#fff' }}>
+    <IconContext.Provider value={{ color: "#fff" }}>
       <Nav scroll={scroll}>
         <NavbarContainer>
-          <MobileIcon onClick={handleClick}>
-            {menuButton}
-          </MobileIcon>
-          <NavMenu show={show}>
-            {navLinks}
-          </NavMenu>
+          <MobileIcon onClick={handleClick}>{menuButton}</MobileIcon>
+          <NavMenu show={show}>{navLinks}</NavMenu>
         </NavbarContainer>
       </Nav>
     </IconContext.Provider>

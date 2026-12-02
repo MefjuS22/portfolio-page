@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Container, Section } from '../../globalStyles';
+import React, { useEffect } from "react";
+import { Container, Section } from "../../globalStyles";
 import {
   ContentRow,
   ContentButton,
@@ -10,9 +10,9 @@ import {
   Subtitle,
   Img,
   ImgWrapper,
-} from './ContentStyles';
-import { useInView } from 'react-intersection-observer';
-import { useAnimation } from 'framer-motion';
+} from "./ContentStyles";
+import { useInView } from "react-intersection-observer";
+import { useAnimation } from "framer-motion";
 
 const initial = {
   opacity: 0,
@@ -55,17 +55,17 @@ function Content({
     }
   }, [inView, animation]);
 
- const button = buttonLabel && (
-  <ContentButton
-    initial={initial}
-    transition={{ delay: 1, duration: 0.6 }}
-    animate={animation}
-    inverse={inverse}
-    onClick={onClick}
-  >
-    {buttonLabel}
-  </ContentButton>
-)
+  const button = buttonLabel && (
+    <ContentButton
+      initial={initial}
+      transition={{ delay: 1, duration: 0.6 }}
+      animate={animation}
+      inverse={inverse}
+      onClick={onClick}
+    >
+      {buttonLabel}
+    </ContentButton>
+  );
 
   return (
     <Section inverse={inverse} ref={ref}>

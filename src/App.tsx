@@ -6,18 +6,13 @@ import { data } from "data/NavbarData";
 
 function App() {
   const routes = data.map((route, index) => (
-    <Route 
-    key={route.text}
-    path={route.to} 
-    element={route.element} />
-  ))
+    <Route key={route.text} path={route.to} element={route.element} />
+  ));
   return (
     <Router>
       <GlobalStyle />
       <Navbar />
-      <Routes>
-        {routes}
-      </Routes>
+      <Routes>{routes}</Routes>
       <Footer />
     </Router>
   );

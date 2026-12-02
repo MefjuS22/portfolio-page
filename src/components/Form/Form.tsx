@@ -28,8 +28,8 @@ const Form = () => {
     e.preventDefault();
     const resultError = validateForm({ name, email });
 
-    if (!form.current){
-      return 
+    if (!form.current) {
+      return;
     }
 
     if (resultError !== null) {
@@ -42,16 +42,16 @@ const Form = () => {
         "service_zqiz893",
         "template_ifm07sg",
         form.current,
-        "o4lrIIQjk265zfmk_"
+        "o4lrIIQjk265zfmk_",
       )
       .then((error) => {
         console.log(error.text);
       });
-      setName("");
-      setEmail("");
-      setError("");
-      setMessage("");
-      setSuccess("Email sent!");
+    setName("");
+    setEmail("");
+    setError("");
+    setMessage("");
+    setSuccess("Email sent!");
   };
 
   const messageVariants = {
@@ -68,16 +68,12 @@ const Form = () => {
     >
       {error}
     </FormMessage>
-  )
+  );
   const successMessage = success && (
-    <FormMessage
-      variants={messageVariants}
-      initial="hidden"
-      animate="animate"
-    >
+    <FormMessage variants={messageVariants} initial="hidden" animate="animate">
       {success}
     </FormMessage>
-  )
+  );
 
   return (
     <FormSection>

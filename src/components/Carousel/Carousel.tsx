@@ -1,16 +1,16 @@
-import { useRef } from 'react';
-import { FaArrowLeft, FaArrowRight } from 'react-icons/fa';
-import { IconContext } from 'react-icons';
-import { data, sliderSettings } from '../../data/CarouselData';
-import { Row, Heading, Section, TextWrapper } from '../../globalStyles';
+import { useRef } from "react";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { IconContext } from "react-icons";
+import { data, sliderSettings } from "../../data/CarouselData";
+import { Row, Heading, Section, TextWrapper } from "../../globalStyles";
 import {
   ButtonContainer,
   ReviewSlider,
   ImageWrapper,
   CarouselImage,
-} from './CarouselStyles';
-import { ContentButton } from '../Content/ContentStyles';
-import Slider from 'react-slick';
+} from "./CarouselStyles";
+import { ContentButton } from "../Content/ContentStyles";
+import Slider from "react-slick";
 
 function Carousel() {
   const sliderRef = useRef<Slider>(null);
@@ -28,15 +28,15 @@ function Carousel() {
         Check repository
       </ContentButton>
     </ImageWrapper>
-  ))
+  ));
 
   const handleLeftArrow = () => {
-    sliderRef.current && sliderRef.current.slickPrev()
-  }
+    sliderRef.current && sliderRef.current.slickPrev();
+  };
 
   const handleRightArrow = () => {
-    sliderRef.current && sliderRef.current.slickNext()
-  }
+    sliderRef.current && sliderRef.current.slickNext();
+  };
 
   return (
     <Section margin="auto" maxWidth="1280px" padding="50px 70px" inverse>
@@ -45,7 +45,7 @@ function Carousel() {
           My Projects
         </Heading>
         <ButtonContainer>
-          <IconContext.Provider value={{ size: '3rem', color: '#003554' }}>
+          <IconContext.Provider value={{ size: "3rem", color: "#003554" }}>
             <FaArrowLeft onClick={handleLeftArrow} />
             <FaArrowRight onClick={handleRightArrow} />
           </IconContext.Provider>

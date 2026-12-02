@@ -29,7 +29,7 @@ function Features() {
       <FeatureImageWrapper>{el.icon}</FeatureImageWrapper>
       <FeatureName>{el.name}</FeatureName>
     </FeatureColumn>
-  ))
+  ));
 
   return (
     <Section smPadding="50px 10px" position="relative" inverse id="about">
@@ -37,9 +37,7 @@ function Features() {
         <FeatureTextWrapper>
           <FeatureTitle>What I work with</FeatureTitle>
         </FeatureTextWrapper>
-        <FeatureWrapper>
-          {featureColums}
-        </FeatureWrapper>
+        <FeatureWrapper>{featureColums}</FeatureWrapper>
       </Container>
     </Section>
   );

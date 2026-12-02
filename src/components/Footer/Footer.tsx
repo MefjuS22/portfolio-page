@@ -8,9 +8,9 @@ import {
   FooterRights,
   FooterSocialIcon,
   FooterWrapper,
-} from './FooterStyles';
-import { footerSocialData } from '../../data/FooterData';
-import { Row, Section } from '../../globalStyles';
+} from "./FooterStyles";
+import { footerSocialData } from "../../data/FooterData";
+import { Row, Section } from "../../globalStyles";
 
 function Footer() {
   const footerSocials = footerSocialData.map((social, index) => (
@@ -42,13 +42,13 @@ function Footer() {
             <FooterLinkItems>
               <FooterLinkTitle>Menu</FooterLinkTitle>
               <FooterLink
-                to={'/portfolio-page/'}
+                to={"/portfolio-page/"}
                 onClick={() => window.scrollTo(0, 0)}
               >
                 Home
               </FooterLink>
               <FooterLink
-                to={'/portfolio-page/Contact'}
+                to={"/portfolio-page/Contact"}
                 onClick={() => window.scrollTo(0, 0)}
               >
                 Contact

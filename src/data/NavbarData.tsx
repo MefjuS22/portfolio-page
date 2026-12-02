@@ -6,11 +6,11 @@ export const data = [
     to: "/portfolio-page/",
     text: "Home",
     id: "home",
-    element: (<Home />)
+    element: <Home />,
   },
   {
     to: "/portfolio-page/contact",
     text: "Contact",
-    element: (<Contact />)
+    element: <Contact />,
   },
 ];

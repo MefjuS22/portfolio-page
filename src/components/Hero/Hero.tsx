@@ -1,17 +1,17 @@
-import { Link } from 'react-router-dom';
-import { Button, Container, MainHeading } from '../../globalStyles';
+import { Link } from "react-router-dom";
+import { Button, Container, MainHeading } from "../../globalStyles";
 import {
   HeroVideo,
   HeroSection,
   HeroText,
   ButtonWrapper,
   HeroButton,
-} from './HeroStyles';
+} from "./HeroStyles";
 
 const Hero = () => {
   return (
     <HeroSection>
-      <HeroVideo src={require('./Video.mp4')} autoPlay muted></HeroVideo>
+      <HeroVideo src={require("./Video.mp4")} autoPlay muted></HeroVideo>
       <Container>
         <MainHeading>
           My name is Mateusz and I am a Front-End Developer
@@ -25,7 +25,7 @@ const Hero = () => {
           </Link>
           <HeroButton
             onClick={() =>
-              window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })
+              window.scrollTo({ top: window.innerHeight, behavior: "smooth" })
             }
           >
             Learn more
