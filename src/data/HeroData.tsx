@@ -7,7 +7,7 @@ export const heroOne = {
     text: "",
   },
   headline: "About Me",
-  description: `I am a ${Math.floor(DateTime.now().diff(DateTime.fromISO("2002-09-18"), "years").years)} FullStack Engineer working in React with TypeScript, and Java with Spring Boot`,
+  description: `I am a ${Math.floor(DateTime.now().diff(DateTime.fromISO("2002-09-18"), "years").years)} years old FullStack Engineer working in React with TypeScript, and Java with Spring Boot`,
   buttonLabel: "Download CV",
   onClick: () => {
     const alink = document.createElement("a");
