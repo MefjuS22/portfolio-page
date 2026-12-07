@@ -150,6 +150,11 @@
             stageP = easeOutCubic(clamp((raw - 0.4) / 0.6, 0, 1));
             section.style.setProperty("--zoom", zoom.toFixed(4));
             section.style.setProperty("--stage", stageP.toFixed(4));
+            // Soft fade only after sticky finishes (pin leaves the top).
+            const pin = section.querySelector(".handoff-pin");
+            const pinTop = pin ? pin.getBoundingClientRect().top : 0;
+            const exit = clamp((-pinTop) / Math.max(innerHeight * 0.35, 1), 0, 1);
+            section.style.setProperty("--exit", exit.toFixed(4));
           }
 
           const target = section.querySelector("[data-progress-target]");

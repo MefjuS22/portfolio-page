@@ -19,10 +19,10 @@
       background: var(--bg);
       scroll-behavior: auto;
       scroll-padding-top: 52px;
-      overflow-x: hidden;
+      /* Do not set overflow-x here — it breaks position:sticky for the EV scrub. */
     }
     body {
-      margin: 0; overflow-x: hidden;
+      margin: 0;
       background: #000; color: var(--ink);
       font: 400 16px/1.5 Manrope, "Helvetica Neue", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -238,7 +238,8 @@
       --p: 0;
       --zoom: 0;
       --stage: 0;
-      position: relative; height: 220vh;
+      --exit: 0;
+      position: relative; height: 170vh;
       background: transparent;
     }
     .handoff-pin {
@@ -260,13 +261,19 @@
       --p: 0;
       position: relative; z-index: 2;
       width: calc(70vw + 30vw * var(--p));
-      height: calc(58svh + 42svh * var(--p));
-      min-height: calc(58svh + 42svh * var(--p));
-      max-width: 100vw; max-height: 100svh;
+      /* Cap below full viewport so sticky release doesn't leave a flat photo strip */
+      height: calc(54svh + 32svh * var(--p));
+      min-height: calc(54svh + 32svh * var(--p));
+      max-width: 100vw; max-height: 92svh;
       overflow: hidden;
       border-radius: calc(30px * (1 - var(--p)));
-      opacity: clamp(0, calc((var(--p) - .04) / .42), 1);
-      transform: translateY(calc((1 - var(--p)) * 10vh));
+      opacity: calc(
+        clamp(0, calc((var(--p) - .04) / .42), 1) * (1 - var(--exit, 0))
+      );
+      transform:
+        translateY(calc((1 - var(--p)) * 10vh))
+        scale(calc(1 - 0.06 * var(--exit, 0)));
+      transform-origin: center bottom;
       background:
         radial-gradient(ellipse at 18% 10%, rgba(52,127,255,.75), transparent 44%),
         radial-gradient(ellipse at 88% 18%, rgba(255,78,109,.62), transparent 40%),
@@ -275,6 +282,7 @@
         #101015;
       box-shadow: 0 50px 150px rgba(0,0,0,.65);
       will-change: width, height, border-radius, opacity, transform;
+      pointer-events: none;
     }
     .role-stage > picture {
       position: absolute;
@@ -407,10 +415,10 @@
     }
     .stack-bleed {
       margin: 48px 0 0;
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
+      width: 100%;
       display: grid;
       justify-items: center;
+      overflow: hidden;
     }
     .stack-bleed picture,
     .stack-visual {
@@ -551,12 +559,13 @@
       /* Keep Contact reachable; hide only mid-page anchors to save space. */
       .nav-links a[href="#career"],
       .nav-links a[href="#stack"] { display: none; }
-      .handoff-runway { height: 200vh; }
+      .handoff-runway { height: 160vh; }
       .highlight-runway { height: 150vh; }
       .zoom-svg { width: calc(72vw + 120vw * var(--zoom)); }
       .role-stage {
         width: calc(90vw + 10vw * var(--p));
-        height: calc(66svh + 34svh * var(--p));
+        height: calc(56svh + 28svh * var(--p));
+        min-height: calc(56svh + 28svh * var(--p));
         border-radius: calc(22px * (1 - var(--p)));
       }
       .word-story { font-size: clamp(2.2rem, 10.5vw, 3.8rem); }
@@ -585,7 +594,9 @@
       footer { width: min(100% - 32px, 1120px); flex-direction: column; }
     }
 
-    @media (max-width: 900px), (max-height: 820px) {
+    /* Static fallback only on narrow screens — do NOT gate on viewport height,
+       or laptop browsers (~800px tall) lose sticky scrub and the stage scrolls away as a flat strip. */
+    @media (max-width: 900px) {
       .handoff-runway, .highlight-runway { --p: 1 !important; --zoom: 1 !important; --stage: 1 !important; height: auto; }
       .handoff-pin, .highlight-pin {
         position: relative;
