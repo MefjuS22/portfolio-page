@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
 /.pnp
@@ -8,8 +6,10 @@
 # testing
 /coverage
 
-# production
+# production / local tooling
 /build
+/dist
+*.tsbuildinfo
 
 # misc
 .DS_Store
@@ -17,23 +17,14 @@
 .env.development.local
 .env.test.local
 .env.production.local
-
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local design tooling / caches
+# design / agent tooling (not shipped)
+.agents/
 .taste-skill/
 shots/
-design-previews/.taste-skill/
-design-previews/shots/
-design-previews/cursor-bg/
-design-previews/favicon-proposal-*.jpg
-
-# tasteskill kit bulk + unused media archives
-assets/photos/
-assets/scenes/
-assets/objects/
-assets/media/real/
-assets/media/standins/
-assets/media/_*
+design-previews/
+skills-lock.json
+/assets/
