@@ -66,11 +66,18 @@
           setTimeout(() => { snapping = false; }, durationMs);
         };
 
+        const nearPageEnd = () => scrollY >= maxScroll() - 64;
+
         const settleSnap = () => {
           settleTimer = 0;
           if (middleScroll || snapping) return;
           if (Math.abs(velocity) > 1.85) return;
           if (insideScrub()) {
+            gestureDelta = 0;
+            return;
+          }
+          // Don't yank the footer/contact away when the user is already at the bottom.
+          if (nearPageEnd()) {
             gestureDelta = 0;
             return;
           }
@@ -85,7 +92,8 @@
           const delta = targetFor(el) - scrollY;
           if (Math.abs(delta) < 18) return;
           // Leaving hero: always commit even when the next snap is ~1 viewport away.
-          if (!fromHero && Math.abs(delta) > innerHeight * 0.92) return;
+          // Elsewhere: only soft-settle within ~half a viewport (avoids giant section skips).
+          if (!fromHero && Math.abs(delta) > innerHeight * 0.55) return;
           snapTo(el, fromHero ? 720 : 520);
         };
 
