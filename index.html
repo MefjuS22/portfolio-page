@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="en" data-type="service" data-motion="scroll" data-radius="round" data-buttons="pill">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="page-type" content="service">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Mateusz Smyda is a Senior Software Engineer in Kraków / Remote shipping EV charging products across apps, services and cloud.">
+  <meta property="og:title" content="Mateusz Smyda — Senior Software Engineer">
+  <meta property="og:description" content="Charging software end to end — mobile, web, services and cloud.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Mateusz Smyda — Senior Software Engineer</title>
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000;
+      --surface: #080808;
+      --ink: #f5f5f7;
+      --muted: #86868b;
+      --line: rgba(255,255,255,.14);
+      --blue: #2997ff;
+      --pink: #ff5b7d;
+      --amber: #ffa948;
+      --violet: #8b6cff;
+      --teal: #3ad1c7;
+    }
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,.28) rgba(0,0,0,.85);
+    }
+    html {
+      background: var(--bg);
+      scroll-behavior: auto;
+      scroll-padding-top: 52px;
+    }
+    body {
+      margin: 0; overflow-x: hidden;
+      background: #000; color: var(--ink);
+      font: 400 16px/1.5 Manrope, "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    *::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    *::-webkit-scrollbar-track {
+      background: rgba(0,0,0,.85);
+    }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,.28);
+      border: 2px solid rgba(0,0,0,.85);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: rgba(41,151,255,.7);
+    }
+    *::-webkit-scrollbar-corner {
+      background: rgba(0,0,0,.85);
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    .page-glow {
+      --mx: 0;
+      --my: 0;
+      --x: 50%;
+      --y: 42%;
+      position: fixed; inset: 0; z-index: 0;
+      overflow: hidden; pointer-events: none;
+      background: #000;
+    }
+    .page-glow-shift {
+      position: absolute; inset: -18%;
+      transform: translate3d(calc(var(--mx) * 1%), calc(var(--my) * 1%), 0);
+      will-change: transform;
+    }
+    .page-glow .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: none;
+      will-change: transform;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+    .page-glow .blob-a {
+      width: min(70vmin, 1100px); height: min(70vmin, 1100px);
+      left: -24%; top: -28%;
+      background: radial-gradient(circle at 42% 40%,
+        rgba(41,151,255,.5) 0%,
+        rgba(41,151,255,.32) 18%,
+        rgba(41,151,255,.18) 34%,
+        rgba(41,151,255,.08) 50%,
+        rgba(41,151,255,.03) 64%,
+        transparent 78%);
+      animation: blob-a 22s ease-in-out infinite alternate;
+    }
+    .page-glow .blob-b {
+      width: min(62vmin, 960px); height: min(62vmin, 960px);
+      right: -22%; top: 2%;
+      background: radial-gradient(circle at 55% 45%,
+        rgba(255,91,125,.36) 0%,
+        rgba(255,91,125,.22) 20%,
+        rgba(255,91,125,.12) 36%,
+        rgba(255,91,125,.05) 54%,
+        rgba(255,91,125,.02) 68%,
+        transparent 80%);
+      animation: blob-b 26s ease-in-out infinite alternate;
+    }
+    .page-glow .blob-c {
+      width: min(66vmin, 1040px); height: min(66vmin, 1040px);
+      left: 10%; bottom: -34%;
+      background: radial-gradient(circle at 48% 42%,
+        rgba(255,169,72,.32) 0%,
+        rgba(255,169,72,.2) 18%,
+        rgba(255,169,72,.1) 34%,
+        rgba(255,169,72,.04) 52%,
+        rgba(255,169,72,.015) 66%,
+        transparent 80%);
+      animation: blob-c 24s ease-in-out infinite alternate;
+    }
+    .page-glow .blob-d {
+      width: min(56vmin, 880px); height: min(56vmin, 880px);
+      right: 2%; bottom: -6%;
+      background: radial-gradient(circle at 50% 48%,
+        rgba(139,108,255,.3) 0%,
+        rgba(139,108,255,.18) 20%,
+        rgba(139,108,255,.09) 38%,
+        rgba(139,108,255,.04) 56%,
+        rgba(139,108,255,.015) 68%,
+        transparent 80%);
+      animation: blob-d 28s ease-in-out infinite alternate;
+    }
+    .page-glow .blob-e {
+      width: min(52vmin, 760px); height: min(52vmin, 760px);
+      left: 36%; top: 28%;
+      background: radial-gradient(circle at 50% 50%,
+        rgba(58,209,199,.2) 0%,
+        rgba(58,209,199,.11) 22%,
+        rgba(58,209,199,.05) 42%,
+        rgba(58,209,199,.02) 60%,
+        transparent 78%);
+      animation: blob-e 20s ease-in-out infinite alternate;
+    }
+    .page-glow .spotlight {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle 38vmin at var(--x) var(--y),
+          rgba(77,196,255,.26) 0%,
+          rgba(77,196,255,.12) 28%,
+          rgba(77,196,255,.04) 52%,
+          transparent 74%),
+        radial-gradient(circle 18vmin at calc(var(--x) - 2%) calc(var(--y) + 4%),
+          rgba(255,214,90,.14) 0%,
+          rgba(255,214,90,.05) 40%,
+          transparent 72%);
+    }
+    .page-glow canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+      opacity: .72;
+    }
+    .page-glow .veil {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle 54vmax at var(--x) var(--y),
+          transparent 0%,
+          transparent 30%,
+          rgba(0,0,0,.14) 58%,
+          rgba(0,0,0,.34) 100%),
+        rgba(0,0,0,.12);
+    }
+    .page-glow .grain {
+      position: absolute; inset: 0;
+      opacity: .045;
+      mix-blend-mode: soft-light;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      pointer-events: none;
+    }
+    .local-nav, main, footer { position: relative; z-index: 1; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .skip {
+      position: fixed; z-index: 90; top: -80px; left: 18px;
+      padding: 11px 16px; border-radius: 999px; background: #fff; color: #000;
+    }
+    .skip:focus { top: 16px; }
+
+    .local-nav {
+      position: sticky; z-index: 50; top: 0; height: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-inline: max(24px, calc((100vw - 1120px) / 2));
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background: rgba(0,0,0,.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      font-size: 12px;
+    }
+    .local-nav strong { font-size: 13px; font-weight: 600; }
+    .local-nav .brand-link { text-decoration: none; }
+    .local-nav .brand-link:hover { color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+    .nav-links .cv {
+      min-height: 28px; padding: 0 12px; display: inline-flex; align-items: center;
+      border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600;
+    }
+
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 52px);
+      padding: 72px 0 48px;
+      display: grid; place-items: center;
+      text-align: center;
+    }
+    .hero-inner { animation: hero-in .85s cubic-bezier(.16,1,.3,1) both; }
+    .brand-name {
+      margin: 0 0 10px;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 700; letter-spacing: -.02em;
+    }
+    .eyebrow {
+      margin: 0 0 22px; color: #a1a1a6;
+      font-size: 18px; font-weight: 600;
+    }
+    .hero h1 {
+      max-width: 11ch; margin: 0 auto;
+      font-size: clamp(4rem, 10vw, 8.6rem);
+      font-weight: 600; line-height: .94; letter-spacing: -.07em;
+    }
+    .type-cycle {
+      display: inline-block; min-width: 8.2ch; text-align: center;
+      white-space: nowrap; color: var(--blue);
+    }
+    .type-cycle::after {
+      content: ""; display: inline-block; width: .055em; height: .78em; margin-left: .04em;
+      background: currentColor; animation: caret-blink 1s steps(1, end) infinite;
+    }
+    .hero .lead {
+      max-width: 38ch; margin: 22px auto 0;
+      color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 500;
+    }
+    .hero .actions { margin-top: 30px; }
+    .hero-facts { margin: 18px 0 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .scroll-cue {
+      display: block; margin-top: 28px;
+      color: var(--muted); font-size: 13px;
+    }
+
+    .handoff-runway {
+      --p: 0;
+      --zoom: 0;
+      --stage: 0;
+      position: relative; height: 220vh;
+      background: transparent;
+    }
+    .handoff-pin {
+      position: sticky; top: 0; height: 100svh;
+      display: grid; place-items: center; overflow: clip;
+    }
+    .zoom-svg {
+      position: absolute; z-index: 1;
+      width: calc(48vw + 160vw * var(--zoom));
+      height: auto; max-width: none; overflow: visible;
+      opacity: calc(1 - clamp(0, calc((var(--zoom) - .78) / .22), 1));
+      pointer-events: none;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+    }
+    .zoom-svg text { font-family: Manrope, "Helvetica Neue", sans-serif; font-weight: 700; }
+
+    .role-stage {
+      --p: 0;
+      position: relative; z-index: 2;
+      width: calc(70vw + 30vw * var(--p));
+      height: calc(58svh + 42svh * var(--p));
+      max-width: 100vw; max-height: 100svh;
+      overflow: hidden;
+      border-radius: calc(30px * (1 - var(--p)));
+      opacity: clamp(0, calc((var(--p) - .04) / .42), 1);
+      transform: translateY(calc((1 - var(--p)) * 10vh));
+      background:
+        radial-gradient(ellipse at 18% 10%, rgba(52,127,255,.75), transparent 44%),
+        radial-gradient(ellipse at 88% 18%, rgba(255,78,109,.62), transparent 40%),
+        radial-gradient(ellipse at 55% 110%, rgba(255,169,72,.5), transparent 46%),
+        radial-gradient(ellipse at 70% 45%, rgba(139,108,255,.28), transparent 42%),
+        #101015;
+      box-shadow: 0 50px 150px rgba(0,0,0,.65);
+      will-change: width, height, border-radius, opacity, transform;
+    }
+    .role-stage > picture {
+      position: absolute; inset: 0;
+      display: block;
+    }
+    .stage-media {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(calc(1.04 - .04 * var(--p)));
+      filter: saturate(.92) contrast(1.06);
+    }
+    .role-stage::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 18% 10%, rgba(32,95,205,.48), transparent 46%),
+        linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,.78));
+      pointer-events: none;
+    }
+    .stage-copy {
+      position: relative; z-index: 1; height: 100%;
+      padding: clamp(28px, 4vw, 50px);
+      display: grid; grid-template-rows: auto 1fr auto;
+    }
+    .stage-top, .stage-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
+      color: rgba(255,255,255,.72); font-size: 13px; font-weight: 600;
+    }
+    .stage-main {
+      align-self: center;
+      opacity: calc(.66 + .34 * var(--p));
+    }
+    .stage-main h2 {
+      max-width: 12ch; margin: 0;
+      font-size: clamp(2.7rem, 5.6vw, 5.1rem); font-weight: 600; line-height: 1.06; letter-spacing: -.055em;
+    }
+    .stage-main p {
+      max-width: 42ch; margin: 20px 0 0;
+      color: rgba(255,255,255,.8); font-size: clamp(1rem, 1.65vw, 1.3rem); font-weight: 500;
+    }
+
+    .highlight-runway {
+      --p: 0;
+      position: relative; height: 165vh;
+      background: transparent;
+    }
+    .highlight-pin {
+      position: sticky; top: 0; height: 100svh;
+      display: grid; align-items: center;
+      overflow: clip;
+    }
+    .highlight-kicker {
+      margin: 0 0 24px; color: var(--blue);
+      font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .word-story {
+      max-width: 20ch; margin: 0;
+      font-size: clamp(2.35rem, 5.2vw, 5.1rem);
+      font-weight: 600; line-height: 1.12; letter-spacing: -.048em;
+    }
+    [data-word] {
+      --w: 0;
+      color: rgb(
+        calc(92 + 153 * var(--w))
+        calc(92 + 153 * var(--w))
+        calc(96 + 151 * var(--w))
+      );
+      transition: color .08s linear;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(110px, 16vh, 170px) 0;
+    }
+    .section-label { margin: 0 0 18px; color: var(--blue); font-size: 14px; font-weight: 700; }
+    .section h2 {
+      max-width: 13ch; margin: 0 0 54px;
+      font-size: clamp(2.8rem, 6.5vw, 6rem); font-weight: 600; line-height: .98; letter-spacing: -.06em;
+    }
+    .contact h2 {
+      max-width: min(20ch, 94vw);
+      margin: 0 0 20px;
+      font-size: clamp(2.4rem, 5.4vw, 4.8rem);
+      font-weight: 600; line-height: 1.08; letter-spacing: -.055em;
+    }
+    .contact h2 .line { display: block; }
+    .ledger { border-top: 1px solid var(--line); }
+    .ledger-row {
+      display: grid; grid-template-columns: 150px 1.1fr 1.35fr; gap: 28px;
+      padding: 30px 0; border-bottom: 1px solid var(--line);
+    }
+    .ledger-row time, .ledger-row p { color: var(--muted); }
+    .ledger-row time { font-size: 14px; font-weight: 600; }
+    .ledger-row h3 { margin: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; }
+    .ledger-row p { margin: 0; font-size: 15px; }
+
+    .stack-columns {
+      display: grid; grid-template-columns: 1.08fr 1fr;
+      border-top: 1px solid var(--line);
+    }
+    .stack-column {
+      min-width: 0; padding: 24px 28px 8px 0;
+      border-right: 1px solid var(--line);
+    }
+    .stack-column + .stack-column { padding-left: 28px; }
+    .stack-column:last-child { padding-right: 0; border-right: 0; }
+    .stack-column h3 {
+      margin: 0 0 34px; color: var(--blue);
+      font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    }
+    .stack-names { display: grid; gap: 8px; }
+    .stack-name {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      font-size: clamp(1.55rem, 2.8vw, 2.8rem);
+      font-weight: 600; line-height: 1.02; letter-spacing: -.055em;
+    }
+    .stack-name img { width: 26px; height: 26px; flex: 0 0 auto; object-fit: contain; }
+    .stack-caption {
+      margin: 28px 0 0; color: var(--muted);
+      font-size: 12px; line-height: 1.45;
+    }
+    .stack-bleed {
+      margin: 48px 0 0;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      display: grid;
+      justify-items: center;
+    }
+    .stack-bleed picture,
+    .stack-visual {
+      width: min(100vw, 1400px);
+      height: clamp(240px, 28vw, 380px);
+      display: block;
+    }
+    .stack-visual { object-fit: cover; margin: 0; }
+    .stack-bleed picture > .stack-visual {
+      width: 100%; height: 100%;
+    }
+
+    .contact {
+      position: relative;
+      padding: clamp(120px, 18vh, 190px) 0 80px;
+      text-align: center;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+      text-align: left;
+    }
+    .contact-portrait {
+      margin: 0;
+      width: 148px;
+      height: 148px;
+      justify-self: center;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #121214;
+      box-shadow: 0 16px 36px rgba(0,0,0,.4);
+    }
+    .contact-portrait picture {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .contact-portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: 50% 8%;
+      transform: scale(1.08);
+      transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+    }
+    .contact-portrait:hover img {
+      transform: scale(1.06);
+    }
+    .contact-copy .section-label { margin-bottom: 14px; }
+    .contact-copy h2 {
+      margin-left: 0;
+      margin-right: 0;
+      text-align: left;
+    }
+    .contact .type-cycle {
+      min-width: 0;
+    }
+    .contact-copy > p { margin: 0 0 28px; color: var(--muted); font-size: 1.16rem; max-width: 42ch; }
+    .contact-meta {
+      margin: 22px 0 0 !important;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .contact-meta a { text-decoration: none; }
+    .contact-meta a:hover { color: #fff; }
+    .contact .actions { justify-content: flex-start; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .button {
+      --fill: 0;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 48px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px; background: #1d1d1f; color: #f5f5f7;
+      text-decoration: none; font-weight: 600;
+      transition: transform .2s ease, color .35s ease;
+    }
+    .button::before {
+      content: "";
+      position: absolute; inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, #d8892a 0%, var(--amber) 52%, #ffc56d 100%);
+      transform: scaleX(var(--fill));
+      transform-origin: left center;
+      transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+    }
+    .button.primary {
+      background: var(--blue); color: #fff;
+    }
+    .button.primary::before {
+      background: linear-gradient(90deg, #1f86ef 0%, #4aadff 100%);
+    }
+    .button:hover,
+    .button:focus-visible {
+      --fill: 1;
+      transform: translateY(-2px);
+      color: #fff;
+    }
+    .button:active { transform: scale(.98); }
+    footer {
+      width: min(1120px, calc(100% - 48px)); margin-inline: auto; padding: 30px 0 42px;
+      display: flex; justify-content: space-between; gap: 24px;
+      border-top: 1px solid var(--line); color: var(--muted); font-size: 13px;
+    }
+    footer nav { display: flex; gap: 20px; }
+
+    @keyframes hero-in { from { opacity: 0; transform: translateY(28px); } }
+    @keyframes caret-blink { 50% { opacity: 0; } }
+    @keyframes blob-a {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(18%, 14%, 0) scale(1.18); }
+    }
+    @keyframes blob-b {
+      from { transform: translate3d(0, 0, 0) scale(1.05); }
+      to { transform: translate3d(-16%, 20%, 0) scale(1.22); }
+    }
+    @keyframes blob-c {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(14%, -18%, 0) scale(1.16); }
+    }
+    @keyframes blob-d {
+      from { transform: translate3d(0, 0, 0) scale(1.08); }
+      to { transform: translate3d(-12%, -14%, 0) scale(1.2); }
+    }
+    @keyframes blob-e {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-10%, 12%, 0) scale(1.25); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 1120px); }
+      .nav-links a:not(.cv):not([href="#top"]) { display: none; }
+      .handoff-runway { height: 200vh; }
+      .highlight-runway { height: 150vh; }
+      .zoom-svg { width: calc(72vw + 120vw * var(--zoom)); }
+      .role-stage {
+        width: calc(90vw + 10vw * var(--p));
+        height: calc(66svh + 34svh * var(--p));
+        border-radius: calc(22px * (1 - var(--p)));
+      }
+      .word-story { font-size: clamp(2.2rem, 10.5vw, 3.8rem); }
+      .ledger-row { grid-template-columns: 1fr; gap: 7px; padding: 24px 0; }
+      .stack-columns { grid-template-columns: 1fr; }
+      .stack-column, .stack-column + .stack-column {
+        padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      .stack-column:last-child { border-bottom: 0; }
+      .stack-column h3 { margin-bottom: 20px; }
+      .stack-bleed picture,
+      .stack-visual { height: 220px; }
+      .contact-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .contact-portrait { width: 120px; height: 120px; }
+      .contact-copy h2,
+      .contact-copy .section-label { text-align: center; }
+      .contact-copy > p { margin-left: auto; margin-right: auto; }
+      .contact .actions { justify-content: center; }
+      .contact-meta { text-align: center; }
+      .actions { flex-direction: column; }
+      .button { width: 100%; }
+      footer { width: min(100% - 32px, 1120px); flex-direction: column; }
+    }
+
+    @media (max-width: 900px), (max-height: 820px) {
+      .handoff-runway, .highlight-runway { --p: 1 !important; --zoom: 1 !important; --stage: 1 !important; height: auto; }
+      .handoff-pin, .highlight-pin {
+        position: relative; height: auto; min-height: 100svh; overflow: visible;
+      }
+      .zoom-svg { position: relative; width: min(92vw, 920px); max-width: 100%; opacity: 1; margin-bottom: 28px; }
+      .role-stage {
+        --p: 1 !important; width: 100%; height: auto; min-height: 0;
+        max-height: none; border-radius: 0; opacity: 1; transform: none;
+      }
+      .stage-copy { height: auto; min-height: 100svh; }
+      .highlight-pin { padding-block: 96px; }
+      [data-word] { --w: 1 !important; color: #f7f7f8; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .page-glow .blob { animation: none !important; }
+      .page-glow canvas { display: none !important; }
+      .handoff-runway, .highlight-runway { --p: 1 !important; --zoom: 1 !important; --stage: 1 !important; height: auto; }
+      .handoff-pin, .highlight-pin { position: relative; height: auto; min-height: 90svh; overflow: visible; }
+      .zoom-svg { position: relative; width: min(92vw, 920px); opacity: 1; margin-bottom: 28px; }
+      .role-stage { --p: 1 !important; width: 100%; height: auto; min-height: 76svh; border-radius: 0; opacity: 1; transform: none; }
+      [data-word] { --w: 1 !important; color: #f7f7f8; }
+      .type-cycle::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true">
+    <div class="page-glow-shift">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+      <span class="blob blob-d"></span>
+      <span class="blob blob-e"></span>
+    </div>
+    <div class="spotlight"></div>
+    <canvas id="energy-field"></canvas>
+    <div class="veil"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="local-nav">
+    <strong><a href="#top" class="brand-link">Mateusz Smyda</a></strong>
+    <nav class="nav-links" aria-label="Portfolio">
+      <a href="#top">Home</a>
+      <a href="#career">Career</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact me</a>
+      <a class="cv" href="Mateusz_Smyda_CV.pdf" download>Get my CV</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" data-enter data-snap="center">
+      <div class="wrap hero-inner">
+        <p class="brand-name">Mateusz Smyda</p>
+        <p class="eyebrow">Senior Software Engineer · Kraków / Remote</p>
+        <h1><span class="type-cycle" data-words="Charging,Changing" aria-live="polite">Charging</span> software, end to end.</h1>
+        <p class="lead">At Codibly I ship charging products across mobile, web and the services behind them — and mentor engineers on the team.</p>
+        <div class="actions">
+          <a class="button primary" href="Mateusz_Smyda_CV.pdf" download>Get my CV</a>
+          <a class="button" href="mailto:smydamateusz9@gmail.com">Email me</a>
+        </div>
+        <p class="hero-facts">English advanced · Polish native</p>
+        <span class="scroll-cue">Scroll into the network ↓</span>
+      </div>
+    </section>
+
+    <section class="handoff-runway" data-scrub data-handoff data-snap="start" aria-labelledby="role-title">
+      <div class="handoff-pin">
+        <svg class="zoom-svg" viewBox="0 0 1400 280" role="img" aria-labelledby="zoom-title">
+          <title id="zoom-title">EV charging.</title>
+          <text x="700" y="180" text-anchor="middle" font-size="210" letter-spacing="-10">
+            <tspan fill="#f5f5f7">EV </tspan><tspan fill="#2997ff">charging.</tspan>
+          </text>
+        </svg>
+        <article class="role-stage" data-progress-target>
+          <picture>
+            <source type="image/webp" srcset="assets/media/ev-stage-480.webp 480w, assets/media/ev-stage-720.webp 720w, assets/media/ev-stage-1080.webp 1080w, assets/media/ev-stage-1600.webp 1600w, assets/media/ev-stage-2200.webp 2200w" sizes="100vw">
+            <img class="stage-media" src="assets/media/ev-stage-1600.jpg" alt="EV charging on a rainy night" width="1600" height="893" loading="lazy" decoding="async">
+          </picture>
+          <div class="stage-copy">
+            <div class="stage-top"><span>Codibly · Today</span><span>03/2024–now</span></div>
+            <div class="stage-main">
+              <h2 id="role-title">Charging products, end to end.</h2>
+              <p>I ship live charging sessions, payments, OCPP, roaming and CPMS across the apps and the services they call. Remote station ops, mentoring, and about 50% faster perceived loading between pages.</p>
+            </div>
+            <div class="stage-bottom"><span>REST · WebSocket</span><span>Payments · OCPP · roaming · CPMS</span><span>Mentoring · remote ops</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="highlight-runway" data-scrub data-highlight aria-labelledby="highlight-title">
+      <div class="highlight-pin">
+        <div class="wrap">
+          <p class="highlight-kicker">The product stack</p>
+          <h2 class="word-story" id="highlight-title">
+            <span data-word>An</span>
+            <span data-word>EMSP</span>
+            <span data-word>provides</span>
+            <span data-word>apps</span>
+            <span data-word>and</span>
+            <span data-word>services</span>
+            <span data-word>for</span>
+            <span data-word>drivers.</span>
+            <span data-word>A</span>
+            <span data-word>CPO</span>
+            <span data-word>runs</span>
+            <span data-word>stations</span>
+            <span data-word>through</span>
+            <span data-word>a</span>
+            <span data-word>CPMS.</span>
+            <span data-word>I</span>
+            <span data-word>ship</span>
+            <span data-word>software</span>
+            <span data-word>across</span>
+            <span data-word>that</span>
+            <span data-word>stack.</span>
+          </h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="career" data-snap="center">
+      <div class="wrap">
+        <p class="section-label">The path in</p>
+        <h2>How I arrived at charging.</h2>
+        <div class="ledger">
+          <article class="ledger-row">
+            <time>03/2024–now</time>
+            <h3>Codibly · Senior Software Engineer</h3>
+            <p>Charging products across apps and services: live sessions, payments, OCPP, roaming, CPMS and remote ops; mentoring; estimates and demos with Product Owners.</p>
+          </article>
+          <article class="ledger-row">
+            <time>04/2023–03/2024</time>
+            <h3>GoOnline · React Front-End</h3>
+            <p>Before EV networks: Seecore UI in React, TypeScript, MobX and Three.js; Flutter webview bridge, chat and push; about 20% faster loading after a refactor.</p>
+          </article>
+          <article class="ledger-row">
+            <time>11/2022–04/2023</time>
+            <h3>ONX Center · Vue Front-End</h3>
+            <p>Earlier still: a Vue selector for heat pumps and photovoltaics, with client contact during the build: energy products before charging products.</p>
+          </article>
+          <article class="ledger-row">
+            <time>2022–2026</time>
+            <h3>WSB-NLU · CS B.Sc. Eng.</h3>
+            <p>Computer Science engineering degree in progress, running in parallel with the work above.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface" id="stack" data-snap="center">
+      <div class="wrap">
+        <p class="section-label">What carries it</p>
+        <h2>How I ship charging products.</h2>
+        <div class="stack-columns" aria-label="Technology stack by product layer">
+          <section class="stack-column">
+            <h3>Web &amp; mobile</h3>
+            <div class="stack-names">
+              <span class="stack-name">React<img src="assets/icons/react.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">React Native<img src="assets/icons/react-native.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">Expo<img src="assets/icons/expo.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">TypeScript<img src="assets/icons/typescript.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">Vue<img src="assets/icons/vue.svg" alt="" width="26" height="26"></span>
+            </div>
+            <p class="stack-caption">React, TypeScript, React Native and Expo for the driver and operator surfaces — remote config, feature flags, and Vue from an earlier energy product.</p>
+          </section>
+          <section class="stack-column">
+            <h3>Services &amp; cloud</h3>
+            <div class="stack-names">
+              <span class="stack-name">Node.js<img src="assets/icons/nodejs.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">Java<img src="assets/icons/java.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">Spring<img src="assets/icons/spring.svg" alt="" width="26" height="26"></span>
+              <span class="stack-name">AWS CDK<img src="assets/icons/aws.svg" alt="" width="26" height="26"></span>
+            </div>
+            <p class="stack-caption">Node, Java and Spring for the charging services — REST, WebSocket, payments, OCPP, roaming, CPMS — with AWS CDK for how it lands in the cloud.</p>
+          </section>
+        </div>
+        <div class="stack-bleed">
+          <picture>
+            <source type="image/webp" srcset="assets/media/ev-curbside-480.webp 480w, assets/media/ev-curbside-720.webp 720w, assets/media/ev-curbside-1080.webp 1080w, assets/media/ev-curbside-1600.webp 1600w, assets/media/ev-curbside-2200.webp 2200w" sizes="min(100vw, 1400px)">
+            <img class="stack-visual" src="assets/media/ev-curbside-1600.jpg" alt="Curbside EV charging in the rain" width="1600" height="893" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" data-snap="center">
+      <div class="wrap contact-layout">
+        <figure class="contact-portrait">
+          <picture>
+            <source type="image/webp" srcset="assets/media/mateusz-smyda-240.webp 240w, assets/media/mateusz-smyda-360.webp 360w, assets/media/mateusz-smyda-480.webp 480w, assets/media/mateusz-smyda-720.webp 720w" sizes="(max-width: 760px) 120px, 148px">
+            <img src="assets/media/mateusz-smyda-360.png" alt="Mateusz Smyda" width="360" height="450" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="contact-copy">
+          <p class="section-label">Next chapter</p>
+          <h2>
+            <span class="line">Build the next <span class="type-cycle" data-words="charging,energy,mobile,web" aria-live="polite">charging</span></span>
+            <span class="line">product with me.</span>
+          </h2>
+          <p>Kraków / Remote. Hiring for senior charging, energy or product engineering across apps and services? Get my CV or email the role details.</p>
+          <div class="actions">
+            <a class="button primary" href="Mateusz_Smyda_CV.pdf" download>Get my CV</a>
+            <a class="button" href="mailto:smydamateusz9@gmail.com">Email me</a>
+          </div>
+          <p class="contact-meta">
+            <a href="mailto:smydamateusz9@gmail.com">smydamateusz9@gmail.com</a>
+            ·
+            <a href="https://www.linkedin.com/in/mateuszsmyda">LinkedIn · mateuszsmyda</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Mateusz Smyda · Kraków / Remote</span>
+    <nav aria-label="Social profiles">
+      <a href="https://github.com/MefjuS22" target="_blank" rel="noopener noreferrer">GitHub · MefjuS22</a>
+      <a href="https://www.linkedin.com/in/mateuszsmyda" target="_blank" rel="noopener noreferrer">LinkedIn · mateuszsmyda</a>
+    </nav>
+  </footer>
+  <script>
+    (() => {
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+      const scrubs = [...document.querySelectorAll("[data-scrub]")];
+      let frame = 0;
+
+      // Soft settle-snap (no CSS scroll-snap): direction-aware, skips middle-click + active scrubs.
+      // From hero, even a small downward nudge commits to the next section (avoids sticky half-scroll).
+      if (!reduce) {
+        const snapSections = [...document.querySelectorAll("[data-snap]")];
+        const hero = document.querySelector(".hero");
+        const navPad = 52;
+        let settleTimer = 0;
+        let snapping = false;
+        let middleScroll = false;
+        let lastY = scrollY;
+        let lastTs = performance.now();
+        let velocity = 0;
+        let gestureDelta = 0;
+
+        const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
+
+        const targetFor = el => {
+          const top = el.getBoundingClientRect().top + scrollY;
+          const height = el.offsetHeight;
+          const mode = el.getAttribute("data-snap") || "center";
+          const useCenter = mode === "center" && height <= innerHeight * 1.35;
+          let y = useCenter
+            ? top + height / 2 - innerHeight / 2
+            : top - navPad;
+          return clamp(y, 0, maxScroll());
+        };
+
+        const inHeroZone = () => {
+          if (!hero) return scrollY < innerHeight * 0.45;
+          const rect = hero.getBoundingClientRect();
+          return rect.bottom > innerHeight * 0.55 && rect.top < innerHeight * 0.35;
+        };
+
+        const insideScrub = () => scrubs.some(section => {
+          const rect = section.getBoundingClientRect();
+          return rect.top < innerHeight * 0.35 && rect.bottom > innerHeight * 0.65;
+        });
+
+        const pickDirectional = dir => {
+          if (dir > 0) {
+            return snapSections.find(el => targetFor(el) > scrollY + 28) || null;
+          }
+          if (dir < 0) {
+            for (let i = snapSections.length - 1; i >= 0; i--) {
+              if (targetFor(snapSections[i]) < scrollY - 28) return snapSections[i];
+            }
+            return snapSections[0] || null;
+          }
+          return null;
+        };
+
+        const snapTo = (el, durationMs = 640) => {
+          if (!el) return;
+          const target = targetFor(el);
+          const delta = target - scrollY;
+          if (Math.abs(delta) < 18) return;
+          snapping = true;
+          scrollTo({ top: target, behavior: "smooth" });
+          setTimeout(() => { snapping = false; }, durationMs);
+        };
+
+        const settleSnap = () => {
+          settleTimer = 0;
+          if (middleScroll || snapping) return;
+          if (Math.abs(velocity) > 1.85) return;
+          if (insideScrub()) {
+            gestureDelta = 0;
+            return;
+          }
+          const fromHero = inHeroZone();
+          const downNeed = fromHero ? 3 : 10;
+          const upNeed = fromHero ? 14 : 10;
+          const dir = gestureDelta > downNeed ? 1 : gestureDelta < -upNeed ? -1 : 0;
+          gestureDelta = 0;
+          if (!dir) return;
+          const el = pickDirectional(dir);
+          if (!el) return;
+          const delta = targetFor(el) - scrollY;
+          if (Math.abs(delta) < 18) return;
+          // Leaving hero: always commit even when the next snap is ~1 viewport away.
+          if (!fromHero && Math.abs(delta) > innerHeight * 0.92) return;
+          snapTo(el, fromHero ? 720 : 520);
+        };
+
+        const onScroll = () => {
+          const now = performance.now();
+          const dy = scrollY - lastY;
+          const dt = Math.max(1, now - lastTs);
+          velocity = dy / dt;
+          gestureDelta += dy;
+          lastY = scrollY;
+          lastTs = now;
+          if (snapping || middleScroll) return;
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(settleSnap, inHeroZone() ? 70 : 140);
+        };
+
+        addEventListener("wheel", event => {
+          if (snapping || middleScroll || event.ctrlKey) return;
+          if (!inHeroZone() || event.deltaY <= 0) return;
+          // Small wheel ticks from hero jump straight into the next snap target.
+          if (Math.abs(event.deltaY) < 2) return;
+          const next = pickDirectional(1);
+          if (!next || next === hero) return;
+          event.preventDefault();
+          gestureDelta = 0;
+          snapTo(next, 720);
+        }, { passive: false });
+
+        addEventListener("scroll", onScroll, { passive: true });
+        addEventListener("mousedown", event => {
+          if (event.button === 1) middleScroll = true;
+        });
+        addEventListener("mouseup", event => {
+          if (event.button === 1) {
+            middleScroll = false;
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(settleSnap, 180);
+          }
+        });
+        addEventListener("blur", () => { middleScroll = false; });
+      }
+
+      const render = () => {
+        frame = 0;
+        scrubs.forEach(section => {
+          const distance = section.offsetHeight - innerHeight;
+          const raw = distance > 0 ? clamp(-section.getBoundingClientRect().top / distance, 0, 1) : 1;
+          const p = easeOutCubic(raw);
+          section.style.setProperty("--p", p.toFixed(4));
+
+          let stageP = p;
+          if (section.hasAttribute("data-handoff")) {
+            const zoom = clamp(raw / 0.52, 0, 1);
+            stageP = easeOutCubic(clamp((raw - 0.4) / 0.6, 0, 1));
+            section.style.setProperty("--zoom", zoom.toFixed(4));
+            section.style.setProperty("--stage", stageP.toFixed(4));
+          }
+
+          const target = section.querySelector("[data-progress-target]");
+          if (target) target.style.setProperty("--p", stageP.toFixed(4));
+          const words = [...section.querySelectorAll("[data-word]")];
+          words.forEach((word, index) => {
+            const start = index / words.length;
+            const wordProgress = clamp((p - start) * words.length * .72, 0, 1);
+            word.style.setProperty("--w", wordProgress.toFixed(3));
+          });
+        });
+      };
+      const requestRender = () => {
+        if (!frame) frame = requestAnimationFrame(render);
+      };
+
+      if (reduce) {
+        scrubs.forEach(section => {
+          section.style.setProperty("--p", "1");
+          section.style.setProperty("--zoom", "1");
+          section.style.setProperty("--stage", "1");
+          section.querySelectorAll("[data-progress-target]").forEach(target => target.style.setProperty("--p", "1"));
+          section.querySelectorAll("[data-word]").forEach(word => word.style.setProperty("--w", "1"));
+        });
+      } else {
+        render();
+        addEventListener("scroll", requestRender, { passive: true });
+        addEventListener("resize", requestRender);
+      }
+
+      if (!reduce) {
+        document.querySelectorAll(".type-cycle").forEach((typeCycle, index) => {
+          const words = (typeCycle.dataset.words || "").split(",").filter(Boolean);
+          if (!words.length) return;
+          let wordIndex = 0;
+          let character = words[0].length;
+          let deleting = true;
+          const tick = () => {
+            const word = words[wordIndex];
+            if (!word) return;
+            character += deleting ? -1 : 1;
+            typeCycle.textContent = word.slice(0, Math.max(0, character));
+            if (!deleting && character === word.length) {
+              deleting = true;
+              setTimeout(tick, 1400);
+              return;
+            }
+            if (deleting && character <= 0) {
+              deleting = false;
+              wordIndex = (wordIndex + 1) % words.length;
+              character = 0;
+            }
+            setTimeout(tick, 95);
+          };
+          setTimeout(tick, 1400 + index * 700);
+        });
+
+        const glow = document.querySelector(".page-glow");
+        const canvas = document.getElementById("energy-field");
+        const finePointer = matchMedia("(pointer: fine)").matches;
+        if (glow && finePointer) {
+          let smearX = 0;
+          let smearY = 0;
+          let smearTx = 0;
+          let smearTy = 0;
+          let mx = innerWidth * .5;
+          let my = innerHeight * .42;
+          let tx = mx;
+          let ty = my;
+
+          if (canvas) {
+            const ctx = canvas.getContext("2d", { alpha: true });
+            let w = 0, h = 0, dpr = 1, t = 0, gap = 128;
+            let nodes = [];
+            let flows = [];
+            let reshuffleIn = 0;
+
+            const hash = n => {
+              const s = Math.sin(n) * 43758.5453;
+              return s - Math.floor(s);
+            };
+
+            const rebuild = () => {
+              dpr = Math.min(Math.max(devicePixelRatio || 1, 1), 2);
+              w = innerWidth;
+              h = innerHeight;
+              canvas.width = Math.max(1, Math.floor(w * dpr));
+              canvas.height = Math.max(1, Math.floor(h * dpr));
+              canvas.style.width = `${w}px`;
+              canvas.style.height = `${h}px`;
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = "high";
+              gap = w < 700 ? 120 : 140;
+              nodes = [];
+              const count = Math.max(18, Math.floor((w * h) / (gap * gap * 1.55)));
+              for (let i = 0; i < count; i++) {
+                const ox = hash(i * 17.13 + 2.1) * w;
+                const oy = hash(i * 9.77 + 5.4) * h;
+                nodes.push({
+                  x: ox, y: oy, ox, oy,
+                  phase: hash(i * 3.1) * Math.PI * 2,
+                  seed: i * 41.7,
+                  i
+                });
+              }
+              mx = tx = w * .5;
+              my = ty = h * .42;
+              flows = [];
+              reshuffleIn = 0;
+            };
+
+            const drawSoftDot = (x, y, radius, color, alpha) => {
+              if (alpha < 0.02 || radius < 0.2) return;
+              const r = Math.max(radius * 2.4, 3.5);
+              const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+              g.addColorStop(0, color.replace("ALPHA", Math.min(1, alpha).toFixed(3)));
+              g.addColorStop(0.35, color.replace("ALPHA", (alpha * 0.45).toFixed(3)));
+              g.addColorStop(1, color.replace("ALPHA", "0"));
+              ctx.beginPath();
+              ctx.fillStyle = g;
+              ctx.arc(x, y, r, 0, Math.PI * 2);
+              ctx.fill();
+            };
+
+            const drawArc = (x1, y1, x2, y2, energy, seed) => {
+              if (energy < 0.06) return;
+              const steps = 5;
+              const pts = [{ x: x1, y: y1 }];
+              const ox = -(y2 - y1);
+              const oy = x2 - x1;
+              const len = Math.hypot(ox, oy) || 1;
+              for (let i = 1; i < steps; i++) {
+                const p = i / steps;
+                const amp = (3 + energy * 6) * Math.sin(Math.PI * p);
+                const j = (hash(seed + i * 17 + Math.floor(t * 0.006)) - .5) * 2;
+                const wobble = Math.sin(t * 0.01 + seed + i) * energy * 0.85;
+                pts.push({
+                  x: x1 + (x2 - x1) * p + (ox / len) * (amp * j + wobble),
+                  y: y1 + (y2 - y1) * p + (oy / len) * (amp * j - wobble * .5)
+                });
+              }
+              pts.push({ x: x2, y: y2 });
+
+              ctx.beginPath();
+              ctx.moveTo(pts[0].x, pts[0].y);
+              for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+              ctx.strokeStyle = `rgba(90, 190, 255, ${0.04 + energy * 0.12})`;
+              ctx.lineWidth = 2.2 + energy * 1.4;
+              ctx.lineCap = "round";
+              ctx.lineJoin = "round";
+              ctx.stroke();
+
+              ctx.beginPath();
+              ctx.moveTo(pts[0].x, pts[0].y);
+              for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+              ctx.strokeStyle = `rgba(210, 242, 255, ${0.07 + energy * 0.2})`;
+              ctx.lineWidth = 0.9 + energy * 0.45;
+              ctx.stroke();
+            };
+
+            const addFlow = (fromCursor, a, b, life) => {
+              flows.push({
+                fromCursor: !!fromCursor,
+                a: fromCursor ? -1 : a.i,
+                b: b.i,
+                seed: (fromCursor ? 11.3 : a.seed) + b.seed,
+                age: 0,
+                life: life || (180 + Math.floor(Math.random() * 160)),
+                strength: 0.32 + Math.random() * 0.3
+              });
+            };
+
+            const reshuffleFlows = lit => {
+              if (lit.length < 2) return;
+              const maxLink = gap * 1.95;
+              const maxLink2 = maxLink * maxLink;
+              if (flows.length > 12) {
+                flows.sort((u, v) => (v.age / v.life) - (u.age / u.life));
+                flows.length = 9;
+              }
+              const hubs = Math.min(1, lit.length);
+              for (let k = 0; k < hubs; k++) {
+                const pick = lit[Math.floor(Math.random() * Math.min(lit.length, 8))];
+                if (pick.light < 0.28) continue;
+                addFlow(true, null, pick, 180 + Math.floor(Math.random() * 90));
+              }
+              const edgeAdds = 1 + Math.floor(Math.random() * 2);
+              let tries = 0;
+              let added = 0;
+              while (added < edgeAdds && tries < 28) {
+                tries += 1;
+                const a = lit[Math.floor(Math.random() * lit.length)];
+                const b = lit[Math.floor(Math.random() * lit.length)];
+                if (a.i === b.i) continue;
+                const dx = a.ox - b.ox;
+                const dy = a.oy - b.oy;
+                const d2 = dx * dx + dy * dy;
+                if (d2 > maxLink2 || d2 < gap * gap * 0.3) continue;
+                if (flows.some(f => !f.fromCursor && ((f.a === a.i && f.b === b.i) || (f.a === b.i && f.b === a.i)))) continue;
+                addFlow(false, a, b, 170 + Math.floor(Math.random() * 140));
+                added += 1;
+              }
+            };
+
+            rebuild();
+            addEventListener("resize", rebuild);
+
+            const tick = () => {
+              t += 1;
+              mx += (tx - mx) * .05;
+              my += (ty - my) * .05;
+              smearX += (smearTx - smearX) * .05;
+              smearY += (smearTy - smearY) * .05;
+              if ((t & 1) === 0) {
+                glow.style.setProperty("--x", `${(mx / Math.max(w, 1)) * 100}%`);
+                glow.style.setProperty("--y", `${(my / Math.max(h, 1)) * 100}%`);
+                glow.style.setProperty("--mx", smearX.toFixed(2));
+                glow.style.setProperty("--my", smearY.toFixed(2));
+              }
+
+              ctx.clearRect(0, 0, w, h);
+              const reach = Math.min(w, h) * .62;
+              const lit = [];
+
+              for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                const dx = n.ox - mx;
+                const dy = n.oy - my;
+                const dist = Math.hypot(dx, dy) || 1;
+                const light = Math.max(0, 1 - dist / reach);
+                n.light = light;
+                n.dist = dist;
+                if (light > 0.06) {
+                  const force = Math.min(28, 5200 / (dist + 60)) * (.08 + light);
+                  n.x += ((n.ox - (dx / dist) * force * .28) - n.x) * .07;
+                  n.y += ((n.oy - (dy / dist) * force * .28) - n.y) * .07;
+                } else {
+                  n.x += (n.ox - n.x) * .09;
+                  n.y += (n.oy - n.y) * .09;
+                }
+                if (light > 0.18) lit.push(n);
+              }
+
+              lit.sort((a, b) => a.dist - b.dist);
+              if (reshuffleIn <= 0) {
+                reshuffleFlows(lit);
+                reshuffleIn = 110 + Math.floor(Math.random() * 70);
+              } else {
+                reshuffleIn -= 1;
+              }
+
+              for (let i = flows.length - 1; i >= 0; i--) {
+                const f = flows[i];
+                f.age += 1;
+                const lifeT = f.age / f.life;
+                if (lifeT >= 1) {
+                  flows.splice(i, 1);
+                  continue;
+                }
+                const fade = lifeT < 0.22 ? lifeT / 0.22 : lifeT > 0.78 ? (1 - lifeT) / 0.22 : 1;
+                const b = nodes[f.b];
+                if (!b || b.light < 0.1) {
+                  f.age += 2;
+                  continue;
+                }
+                let x1 = mx;
+                let y1 = my;
+                let lightA = 1;
+                if (!f.fromCursor) {
+                  const a = nodes[f.a];
+                  if (!a || a.light < 0.1) {
+                    f.age += 2;
+                    continue;
+                  }
+                  x1 = a.x;
+                  y1 = a.y;
+                  lightA = a.light;
+                }
+                const pulse = 0.88 + 0.12 * Math.sin(t * 0.018 + f.seed);
+                const energy = Math.min(lightA, b.light) * f.strength * fade * pulse;
+                drawArc(x1, y1, b.x, b.y, energy, f.seed);
+              }
+
+              for (let i = 0; i < nodes.length; i++) {
+                const n = nodes[i];
+                const light = n.light;
+                if (light < 0.08) continue;
+                const pulse = .86 + .14 * Math.sin(t * .018 + n.phase);
+                const alpha = 0.08 + light * 0.42 * pulse;
+                const radius = 1.4 + light * 2.1 * pulse;
+                const color = light > .58
+                  ? "rgba(255, 236, 170, ALPHA)"
+                  : "rgba(140, 214, 255, ALPHA)";
+                drawSoftDot(n.x, n.y, radius, color, alpha);
+              }
+
+              const corePulse = .88 + .12 * Math.sin(t * .022);
+              drawSoftDot(mx, my, 3.2 * corePulse, "rgba(255, 246, 210, ALPHA)", 0.55 * corePulse);
+              drawSoftDot(mx, my, 9 * corePulse, "rgba(77, 196, 255, ALPHA)", 0.18 * corePulse);
+              ctx.beginPath();
+              ctx.strokeStyle = `rgba(120, 210, 255, ${0.14 * corePulse})`;
+              ctx.lineWidth = 1.25;
+              ctx.arc(mx, my, 14 + 2 * corePulse, 0, Math.PI * 2);
+              ctx.stroke();
+
+              requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          } else {
+            const tickGlow = () => {
+              smearX += (smearTx - smearX) * .055;
+              smearY += (smearTy - smearY) * .055;
+              glow.style.setProperty("--mx", smearX.toFixed(2));
+              glow.style.setProperty("--my", smearY.toFixed(2));
+              requestAnimationFrame(tickGlow);
+            };
+            requestAnimationFrame(tickGlow);
+          }
+
+          addEventListener("pointermove", event => {
+            tx = event.clientX;
+            ty = event.clientY;
+            smearTx = (event.clientX / Math.max(innerWidth, 1) - 0.5) * 24;
+            smearTy = (event.clientY / Math.max(innerHeight, 1) - 0.5) * 16;
+          }, { passive: true });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

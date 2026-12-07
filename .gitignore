@@ -21,3 +21,19 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# local design tooling / caches
+.taste-skill/
+shots/
+design-previews/.taste-skill/
+design-previews/shots/
+design-previews/cursor-bg/
+design-previews/favicon-proposal-*.jpg
+
+# tasteskill kit bulk + unused media archives
+assets/photos/
+assets/scenes/
+assets/objects/
+assets/media/real/
+assets/media/standins/
+assets/media/_*
