@@ -396,6 +396,11 @@ Error generating stack: `+e.message+`
             stageP = easeOutCubic(clamp((raw - 0.4) / 0.6, 0, 1));\r
             section.style.setProperty("--zoom", zoom.toFixed(4));\r
             section.style.setProperty("--stage", stageP.toFixed(4));\r
+            // Soft fade only after sticky finishes (pin leaves the top).\r
+            const pin = section.querySelector(".handoff-pin");\r
+            const pinTop = pin ? pin.getBoundingClientRect().top : 0;\r
+            const exit = clamp((-pinTop) / Math.max(innerHeight * 0.35, 1), 0, 1);\r
+            section.style.setProperty("--exit", exit.toFixed(4));\r
           }\r
 \r
           const target = section.querySelector("[data-progress-target]");\r
@@ -726,4 +731,4 @@ Error generating stack: `+e.message+`
       }\r
     })();
 `;function yh(){let A=!1;const dt=new Set,W=new Set,g=[],w=((J,ft,...N)=>{const S=window.setTimeout((...H)=>{dt.delete(S),!A&&typeof J=="function"&&J(...H)},ft,...N);return dt.add(S),S}),$=(J=>{const ft=window.requestAnimationFrame(N=>{W.delete(ft),A||J(N)});return W.add(ft),ft}),zt=((J,ft,N)=>{window.addEventListener(J,ft,N),g.push({target:window,type:J,handler:ft,options:N})});return new Function("setTimeout","requestAnimationFrame","addEventListener",vh)(w,$,zt),()=>{A=!0,dt.forEach(J=>clearTimeout(J)),dt.clear(),W.forEach(J=>cancelAnimationFrame(J)),W.clear(),g.forEach(({target:J,type:ft,handler:N,options:S})=>{J.removeEventListener(ft,N,S)}),g.length=0}}function hh(){return dh.useEffect(()=>yh(),[]),zr.jsx("div",{className:"portfolio-root",dangerouslySetInnerHTML:{__html:mh}})}function gh(){return zr.jsx(hh,{})}const um=document.getElementById("root");if(!um)throw new Error("Root element #root not found");oh.createRoot(um).render(zr.jsx(gh,{}));
-//# sourceMappingURL=index-BJna_jAW.js.map
+//# sourceMappingURL=index-DzvK2-H4.js.map
