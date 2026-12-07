@@ -13,7 +13,7 @@ const sources = {
     "C:/Users/Mateusz/.t3/userdata/attachments/6d428896-8412-4b87-b917-dbff2ad30205-10df4d53-ef39-4998-9072-66207d5d69bc.jpg",
 };
 
-const widths = [480, 720, 1080, 1600, 2200];
+const widths = [480, 720, 1080, 1600, 2000];
 
 fs.mkdirSync(media, { recursive: true });
 
