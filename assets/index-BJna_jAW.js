@@ -726,4 +726,4 @@ Error generating stack: `+e.message+`
       }\r
     })();
 `;function yh(){let A=!1;const dt=new Set,W=new Set,g=[],w=((J,ft,...N)=>{const S=window.setTimeout((...H)=>{dt.delete(S),!A&&typeof J=="function"&&J(...H)},ft,...N);return dt.add(S),S}),$=(J=>{const ft=window.requestAnimationFrame(N=>{W.delete(ft),A||J(N)});return W.add(ft),ft}),zt=((J,ft,N)=>{window.addEventListener(J,ft,N),g.push({target:window,type:J,handler:ft,options:N})});return new Function("setTimeout","requestAnimationFrame","addEventListener",vh)(w,$,zt),()=>{A=!0,dt.forEach(J=>clearTimeout(J)),dt.clear(),W.forEach(J=>cancelAnimationFrame(J)),W.clear(),g.forEach(({target:J,type:ft,handler:N,options:S})=>{J.removeEventListener(ft,N,S)}),g.length=0}}function hh(){return dh.useEffect(()=>yh(),[]),zr.jsx("div",{className:"portfolio-root",dangerouslySetInnerHTML:{__html:mh}})}function gh(){return zr.jsx(hh,{})}const um=document.getElementById("root");if(!um)throw new Error("Root element #root not found");oh.createRoot(um).render(zr.jsx(gh,{}));
-//# sourceMappingURL=index-oM97WuiQ.js.map
+//# sourceMappingURL=index-BJna_jAW.js.map
