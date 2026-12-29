@@ -8,8 +8,9 @@ const HOLD_MS = 1400;
 
 /**
  * Typewriter that cycles through `words`.
- * Screen readers and crawlers get the first word once (sr-only); the animated copy is aria-hidden,
- * so assistive tech is not spammed with every keystroke.
+ * Screen readers and crawlers get the first word once (sr-only). The animated copy is drawn by CSS
+ * (`content: attr(data-text)`) on an aria-hidden span, so it is neither announced keystroke by
+ * keystroke nor duplicated in the heading text ("ChargingCharging").
  */
 export function TypeCycle({ words, delay = 0 }: TypeCycleProps) {
   const [text, setText] = useState(words[0]);
@@ -47,9 +48,7 @@ export function TypeCycle({ words, delay = 0 }: TypeCycleProps) {
   return (
     <>
       <span className="sr-only">{words[0]}</span>
-      <span className="type-cycle" aria-hidden="true">
-        {text}
-      </span>
+      <span className="type-cycle" aria-hidden="true" data-text={text} />
     </>
   );
 }
