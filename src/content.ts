@@ -17,7 +17,7 @@ export const stage = {
   company: 'Codibly · Today',
   period: '03/2024–now',
   title: 'Charging products, end to end.',
-  body: 'I ship live charging sessions, payments, OCPP, roaming and CPMS across the apps and the services they call. Remote station ops, mentoring, and about 50% faster perceived loading between pages.',
+  body: 'I ship live charging sessions, payments, OCPP, roaming and CPMS across the apps and the services they call. Remote station ops and mentoring.',
   tags: [
     'REST · WebSocket',
     'Payments · OCPP · roaming · CPMS',
