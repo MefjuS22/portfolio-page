@@ -1,21 +1,21 @@
 /// <reference types="vite/client" />
 
-declare module "*.raw.html?raw" {
+declare module '*.raw.html?raw' {
   const content: string;
   export default content;
 }
 
-declare module "*.html?raw" {
+declare module '*.html?raw' {
   const content: string;
   export default content;
 }
 
-declare module "*.css?raw" {
+declare module '*.css?raw' {
   const content: string;
   export default content;
 }
 
-declare module "*.js?raw" {
+declare module '*.js?raw' {
   const content: string;
   export default content;
 }
