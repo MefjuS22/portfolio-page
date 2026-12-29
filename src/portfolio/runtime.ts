@@ -1,5 +1,5 @@
 /* Portfolio DOM runtime (scroll snap, scrub, typewriter, energy field). */
-import runtimeSource from "./runtime.raw.js?raw";
+import runtimeSource from './runtime.raw.js?raw';
 
 export function startPortfolioRuntime(): () => void {
   let cancelled = false;
@@ -20,7 +20,7 @@ export function startPortfolioRuntime(): () => void {
     const id = window.setTimeout(
       (...cbArgs: unknown[]) => {
         timers.delete(id);
-        if (!cancelled && typeof handler === "function") {
+        if (!cancelled && typeof handler === 'function') {
           (handler as (...a: unknown[]) => void)(...cbArgs);
         }
       },
@@ -50,9 +50,9 @@ export function startPortfolioRuntime(): () => void {
   }) as typeof window.addEventListener;
 
   const run = new Function(
-    "setTimeout",
-    "requestAnimationFrame",
-    "addEventListener",
+    'setTimeout',
+    'requestAnimationFrame',
+    'addEventListener',
     runtimeSource,
   );
 

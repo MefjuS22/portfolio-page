@@ -1,7 +1,7 @@
-import { useEffect } from "react";
-import bodyHtml from "./body.raw.html?raw";
-import { startPortfolioRuntime } from "./runtime";
-import "../styles/portfolio.css";
+import { useEffect } from 'react';
+import bodyHtml from './body.raw.html?raw';
+import { startPortfolioRuntime } from './runtime';
+import '../styles/portfolio.css';
 
 export const PORTFOLIO_BODY_HTML = bodyHtml;
 
