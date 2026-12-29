@@ -26,7 +26,7 @@ body {
   background: #000;
   color: var(--ink);
   font:
-    400 16px/1.5 Manrope,
+    400 16px/1.5 'Manrope Variable',
     'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -381,7 +381,7 @@ footer {
   text-rendering: geometricPrecision;
 }
 .zoom-svg text {
-  font-family: Manrope, 'Helvetica Neue', sans-serif;
+  font-family: 'Manrope Variable', 'Helvetica Neue', sans-serif;
   font-weight: 700;
 }
 
@@ -725,8 +725,8 @@ footer {
   font-size: 1.16rem;
   max-width: 42ch;
 }
-.contact-meta {
-  margin: 22px 0 0 !important;
+.contact-copy > .contact-meta {
+  margin: 22px 0 0;
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
@@ -960,14 +960,17 @@ footer nav {
   }
 }
 
-/* Static fallback only on narrow screens — do NOT gate on viewport height,
-       or laptop browsers (~800px tall) lose sticky scrub and the stage scrolls away as a flat strip. */
-@media (max-width: 900px) {
+/* Static runways: narrow screens and reduced motion get the scrub sections as normal sections.
+   Do NOT gate on viewport height, or ~800px-tall laptops lose the sticky scrub.
+   Keep the query in sync with STATIC_RUNWAYS in src/lib/motion.ts (JS also sets the vars to 1;
+   !important covers the no-JS / pre-hydration state and stale inline values). */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
   .handoff-runway,
   .highlight-runway {
     --p: 1 !important;
     --zoom: 1 !important;
     --stage: 1 !important;
+    --exit: 0 !important;
     height: auto;
   }
   .handoff-pin,
@@ -981,6 +984,9 @@ footer nav {
     justify-content: center;
     gap: 28px;
     padding: 72px 0 48px;
+  }
+  .highlight-pin {
+    padding-block: 96px;
   }
   .zoom-svg {
     position: relative;
@@ -1007,12 +1013,20 @@ footer nav {
     height: 100%;
     min-height: 0;
   }
-  .highlight-pin {
-    padding-block: 96px;
-  }
   [data-word] {
     --w: 1 !important;
     color: #f7f7f8;
+  }
+}
+
+/* On phones the role copy is taller than a 16:9 frame; let the card grow to fit it. */
+@media (max-width: 760px) {
+  .role-stage {
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .stage-copy {
+    gap: 20px;
   }
 }
 
@@ -1023,54 +1037,22 @@ footer nav {
     animation: none !important;
     transition: none !important;
   }
-  .page-glow .blob {
-    animation: none !important;
-  }
   .page-glow canvas {
-    display: none !important;
-  }
-  .handoff-runway,
-  .highlight-runway {
-    --p: 1 !important;
-    --zoom: 1 !important;
-    --stage: 1 !important;
-    height: auto;
-  }
-  .handoff-pin,
-  .highlight-pin {
-    position: relative;
-    height: auto;
-    min-height: 90svh;
-    overflow: visible;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 28px;
-    padding: 72px 0 48px;
-  }
-  .zoom-svg {
-    position: relative;
-    width: min(92vw, 920px);
-    opacity: 1;
-    margin: 0 auto;
-  }
-  .role-stage {
-    --p: 1 !important;
-    width: min(100vw, 1400px);
-    height: auto;
-    aspect-ratio: 16 / 9;
-    min-height: 280px;
-    max-height: 80svh;
-    margin-inline: auto;
-    border-radius: 0;
-    opacity: 1;
-    transform: none;
-  }
-  [data-word] {
-    --w: 1 !important;
-    color: #f7f7f8;
+    display: none;
   }
   .type-cycle::after {
     display: none;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
