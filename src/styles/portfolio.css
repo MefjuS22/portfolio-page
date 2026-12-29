@@ -5,6 +5,8 @@
   --muted: #a1a1a6;
   --line: rgba(255, 255, 255, 0.14);
   --blue: #2997ff;
+  /* Darker blue for filled buttons: white text needs 4.5:1 (#0071e3 gives 4.7:1). */
+  --blue-fill: #0071e3;
   --pink: #ff5b7d;
   --amber: #ffa948;
   --violet: #8b6cff;
@@ -276,7 +278,7 @@ footer {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: var(--blue);
+  background: var(--blue-fill);
   color: #fff;
   font-weight: 600;
 }
@@ -318,6 +320,9 @@ footer {
   text-align: center;
   white-space: nowrap;
   color: var(--blue);
+}
+.type-cycle::before {
+  content: attr(data-text);
 }
 .type-cycle::after {
   content: '';
@@ -781,11 +786,11 @@ footer {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .button.primary {
-  background: var(--blue);
+  background: var(--blue-fill);
   color: #fff;
 }
 .button.primary::before {
-  background: linear-gradient(90deg, #1f86ef 0%, #4aadff 100%);
+  background: linear-gradient(90deg, #0068d1 0%, #0071e3 100%);
 }
 .button:hover,
 .button:focus-visible {

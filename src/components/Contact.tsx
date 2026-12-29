@@ -24,7 +24,7 @@ export function Contact() {
           <h2>
             <span className="line">
               Build the next <TypeCycle words={contactWords} delay={700} />
-            </span>
+            </span>{' '}
             <span className="line">product with me.</span>
           </h2>
           <p>
